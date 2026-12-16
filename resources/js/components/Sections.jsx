@@ -150,16 +150,18 @@ export function WorkVisual({ index, hue, image, title }) {
     <div key="c" className="relative size-44"><div className="absolute inset-0 rounded-full border-2 border-dashed border-white/50" /><div className="absolute inset-8 rounded-full border-2 border-white/40" /><div className="absolute inset-[4.5rem] rounded-full bg-white/70" /></div>,
     <div key="d" className="flex flex-wrap justify-center gap-2 px-6">{['FIN', 'PRC', 'INV', 'HR', 'PAY', 'PRJ', 'BDG', 'APR', 'RPT'].map((t) => <span key={t} className="rounded-full bg-white/25 px-3 py-1.5 text-xs font-bold text-white">{t}</span>)}</div>,
   ]
+  const showImage = image && !imageFailed
+  // Screenshots are wide (~2.15:1); match their shape so nothing is cropped.
   return (
-    <div className={`relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[1.6rem] bg-gradient-to-br ${hue}`}>
-      {image && !imageFailed ? (
+    <div className={`relative grid ${showImage ? 'aspect-[43/20]' : 'aspect-[4/3]'} place-items-center overflow-hidden rounded-[1.6rem] bg-gradient-to-br ${hue}`}>
+      {showImage ? (
         <img
           src={image}
           alt={title}
           loading="lazy"
           decoding="async"
           onError={() => setImageFailed(true)}
-          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
         />
       ) : (
         <div className="transition-transform duration-700 ease-out group-hover:scale-110 group-hover:-rotate-3">{shapes[index % shapes.length]}</div>

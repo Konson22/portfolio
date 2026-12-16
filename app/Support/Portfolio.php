@@ -15,7 +15,12 @@ class Portfolio
     /** @return list<string> */
     public static function workSlugs(): array
     {
-        return self::values('work', 'slug', '    ');
+        $slugs = self::values('work', 'slug', '    ');
+
+        // Compact one-line entries (the Miles product list) are `  { slug: '...', ...`.
+        preg_match_all("/^  \\{ slug: '([^']+)',/m", self::$content, $inline);
+
+        return array_values(array_unique([...$slugs, ...$inline[1]]));
     }
 
     public static function applicationSlug(): string

@@ -88,7 +88,7 @@ export const work = [
         type: 'website',
         label: 'Visit Website',
         access: 'public',
-        url: 'https://milesoftwares.com',
+        url: 'https://milessoftwares.com',
       },
       {
         type: 'web-app',
@@ -267,7 +267,7 @@ export const work = [
     overview: [
       'Water billing depends on accurate meter readings from the field, and field staff often work where there is no internet connection.',
       'The SSUWC Water Billing System combines a central web platform with a mobile app that works both online and offline. Field staff capture meter readings on the device and synchronize them when connectivity becomes available.',
-      'The work covered requirements and workflow design, development, data quality, testing, deployment support, and staff training.',
+      'Delivered as AquaBill under the JICA-supported water supply project, the work covered requirements and workflow design, development, LAN and server configuration, data quality, testing, deployment support, reporting, and staff training. It was completed in November 2024.',
     ],
 
     features: [
@@ -300,6 +300,7 @@ export const work = [
           'React Native mobile app',
           'REST APIs',
           'Role-based access',
+          'LAN & server configuration',
         ],
       },
     ],
@@ -319,6 +320,62 @@ export const work = [
     ],
 
     hue: 'from-[#00b3a4] to-[#1f6fff]',
+  },
+
+  {
+    slug: 'ssuwc-revenue-collection',
+    title: 'SSUWC Mobile Finance & Revenue Collection App',
+    kicker: 'Ongoing · Offline-Capable Mobile Cashiering',
+    client: 'South Sudan Urban Water Corporation (SSUWC)',
+    type: 'Mobile app',
+
+    platforms: [
+      {
+        type: 'mobile-app',
+        label: 'Revenue Collection App',
+        access: 'private',
+        url: null,
+      },
+    ],
+
+    overview: [
+      'Cashiers collecting water payments need to record every transaction and hand the customer a receipt, even where there is no network connection.',
+      'The Mobile Finance and Revenue Collection Application lets SSUWC cashiers record payments online or offline, print receipts on portable thermal printers, and synchronise transactions with the central system when connectivity returns.',
+      'Development began in November 2026 and is ongoing. The work covers revenue collection, cashier operations, payment synchronisation, and reporting.',
+    ],
+
+    features: [
+      {
+        title: 'Revenue collection',
+        items: ['Mobile revenue collection', 'Payment recording', 'Thermal receipt printing'],
+      },
+      {
+        title: 'Cashier operations',
+        items: ['Cashier workflows', 'Reporting'],
+      },
+      {
+        title: 'Connectivity',
+        items: [
+          'Online & offline operation',
+          'Local device storage',
+          'Payment synchronisation',
+        ],
+      },
+    ],
+
+    summary:
+      'An ongoing mobile revenue collection app for SSUWC: cashiers record payments online or offline, print thermal receipts, and synchronise transactions with the central system.',
+
+    tags: [
+      'Mobile App',
+      'Revenue Collection',
+      'Offline-First',
+      'Thermal Printing',
+      'Data Sync',
+      'Reporting',
+    ],
+
+    hue: 'from-[#0891b2] to-[#16a34a]',
   },
 
   {
@@ -523,10 +580,58 @@ export const work = [
   },
 
   {
+    slug: 'sustel-express',
+    title: 'Sustel Express Logistics & Supply Management Portal',
+    kicker: 'Logistics Operations Portal',
+    client: 'Sustel Express Limited',
+    type: 'Management portal',
+
+    platforms: [
+      {
+        type: 'website',
+        label: 'Visit Website',
+        access: 'public',
+        url: 'https://sustelexpresslimited.com',
+      },
+      {
+        type: 'portal',
+        label: 'Logistics Portal',
+        access: 'private',
+        url: null,
+      },
+    ],
+
+    overview: [
+      'Sustel Express Limited needed one place to run its logistics and supply operations instead of tracking work across separate records.',
+      'I built a logistics and supply management portal covering the company’s operational workflows and reporting, delivered over two months in late 2024.',
+    ],
+
+    features: [
+      {
+        title: 'Operations',
+        items: ['Logistics management', 'Supply management', 'Operational workflows'],
+      },
+      {
+        title: 'Management',
+        items: ['Reporting'],
+      },
+    ],
+
+    summary:
+      'A logistics and supply management portal for Sustel Express Limited, bringing operational workflows and reporting into one system.',
+
+    image: '/images/work/sustel.png',
+
+    tags: ['Logistics', 'Supply Chain', 'Management Portal', 'Workflows', 'Reporting'],
+
+    hue: 'from-[#1e3a8a] to-[#f97316]',
+  },
+
+  {
     slug: 'kushland',
-    title: 'Kushland Website',
-    kicker: 'Corporate Website',
-    client: 'Kushland',
+    title: 'Kushland Academy Website',
+    kicker: 'Education Website',
+    client: 'Kushland Academy',
     type: 'Website',
 
     platforms: [
@@ -539,11 +644,11 @@ export const work = [
     ],
 
     summary:
-      'Designed and developed the Kushland corporate website, providing the organisation with a professional digital presence for presenting its business, services, and information online.',
+      'Designed and developed the Kushland Academy website, giving the school a professional online presence for presenting its programmes and information to students and families.',
 
     image: '/images/work/kushland.png',
 
-    tags: ['Web Development', 'Corporate Website', 'Responsive Design'],
+    tags: ['Education', 'Web Development', 'School Website', 'Responsive Design'],
 
     hue: 'from-[#16a34a] to-[#0f766e]',
   },
@@ -581,9 +686,9 @@ export const work = [
 
   {
     slug: 'wijuay',
-    title: 'Wijuay Website',
-    kicker: 'Corporate Website',
-    client: 'Wijuay',
+    title: 'Wijuay General Trading & Investment Website',
+    kicker: 'Corporate Trading & Investment Website',
+    client: 'Wijuay General Trading and Investment Co. Ltd',
     type: 'Website',
 
     platforms: [
@@ -596,20 +701,20 @@ export const work = [
     ],
 
     summary:
-      'Designed and developed the Wijuay website, creating a modern and responsive digital presence for the organisation.',
+      'Designed and developed the Wijuay General Trading and Investment corporate website, presenting the company’s trading and investment activities with a modern, responsive design.',
 
     image: '/images/work/wijuay.png',
 
-    tags: ['Web Development', 'Corporate Website', 'Responsive Design'],
+    tags: ['Web Development', 'Trading & Investment', 'Corporate Website', 'Responsive Design'],
 
     hue: 'from-[#2563eb] to-[#7c3aed]',
   },
 
   {
     slug: '3kg-trading',
-    title: '3KG Trading Website',
-    kicker: 'Corporate & Trading Website',
-    client: '3KG Trading',
+    title: '3K General Trading Website',
+    kicker: 'Procurement & Construction Services Website',
+    client: '3K General Trading',
     type: 'Website',
 
     platforms: [
@@ -622,21 +727,21 @@ export const work = [
     ],
 
     summary:
-      'Designed and developed the 3KG Trading website, providing a professional online presence for the company and its business activities.',
+      'Designed and developed the 3K General Trading corporate website, presenting the company’s procurement and construction services online.',
 
     image: '/images/work/3kg-trading.png',
 
-    tags: ['Web Development', 'Trading', 'Corporate Website'],
+    tags: ['Web Development', 'Procurement', 'Construction', 'Corporate Website'],
 
     hue: 'from-[#ea580c] to-[#b91c1c]',
   },
 
   {
     slug: 'eastech',
-    title: 'EASTECH Website & Portal',
-    kicker: 'Education Website & Private Portal',
-    client: 'EASTECH',
-    type: 'Website + portal',
+    title: 'EASTECH College Website, Student & Management Portals',
+    kicker: 'Education Website & Private Portals',
+    client: 'EASTECH College',
+    type: 'Website + portals',
 
     platforms: [
       {
@@ -647,14 +752,20 @@ export const work = [
       },
       {
         type: 'portal',
-        label: 'Institution Portal',
+        label: 'Student Portal',
+        access: 'private',
+        url: null,
+      },
+      {
+        type: 'portal',
+        label: 'Management Portal',
         access: 'private',
         url: null,
       },
     ],
 
     summary:
-      'Developed the EASTECH public website together with a private institutional portal, combining public-facing information with protected digital services for internal users.',
+      'Developed the EASTECH College institutional website together with private student and management portals, combining public-facing information with protected services for students and staff.',
 
     image: '/images/work/eastech.png',
 
@@ -670,9 +781,9 @@ export const work = [
 
   {
     slug: 'thenaath-institute',
-    title: 'Thenaath Institute Website & Portal',
+    title: 'The Naath Institute Website & Portal',
     kicker: 'Education Website & Private Portal',
-    client: 'Thenaath Institute',
+    client: 'The Naath Institute',
     type: 'Website + portal',
 
     platforms: [
@@ -691,7 +802,7 @@ export const work = [
     ],
 
     summary:
-      'Developed the Thenaath Institute website and private institutional portal, providing a public digital presence alongside protected services for institutional operations.',
+      'Developed The Naath Institute website and private institutional portal, providing a public digital presence alongside protected services for institutional operations.',
 
     image: '/images/work/thenaath-institute.png',
 
@@ -709,7 +820,7 @@ export const work = [
     slug: 'rlo-south-sudan',
     title: 'RLO South Sudan Website',
     kicker: 'Organisation Website',
-    client: 'RLO South Sudan',
+    client: 'Re-integration Lifeline Organization (RLO)',
     type: 'Website',
 
     platforms: [
@@ -733,9 +844,9 @@ export const work = [
 
   {
     slug: 'digiphabet',
-    title: 'Digiphabet Website',
-    kicker: 'Digital Platform & Website',
-    client: 'Digiphabet',
+    title: 'DigiPhabet Digital Learning Website',
+    kicker: 'Children’s Digital Learning Website',
+    client: 'DigiPhabet',
     type: 'Website',
 
     platforms: [
@@ -748,13 +859,61 @@ export const work = [
     ],
 
     summary:
-      'Designed and developed the Digiphabet website, delivering a modern and responsive digital platform for the organisation.',
+      'Designed and developed DigiPhabet, a digital learning website for children in South Sudan, associated with EASTECH College.',
 
     image: '/images/work/digiphabet.png',
 
-    tags: ['Web Development', 'Digital Platform', 'Responsive Design'],
+    tags: ['Education', 'Digital Learning', 'Web Development', 'Responsive Design'],
 
     hue: 'from-[#7c3aed] to-[#2563eb]',
+  },
+
+  {
+    slug: 'layya',
+    title: 'Luac Akook Yieu Youth Association Website',
+    kicker: 'Youth Association Website',
+    client: 'Luac Akook Yieu Youth Association (LAYYA)',
+    type: 'Website',
+
+    platforms: [
+      {
+        type: 'website',
+        label: 'Visit Website',
+        access: 'public',
+        url: 'https://luac-akook-yieu.org',
+      },
+    ],
+
+    summary:
+      'Designed and developed the Luac Akook Yieu Youth Association (LAYYA) website, giving the association an accessible online presence for its members and community.',
+
+    tags: ['Web Development', 'Organisation Website', 'Community', 'Responsive Design'],
+
+    hue: 'from-[#0d9488] to-[#facc15]',
+  },
+
+  {
+    slug: 'nyadang-general-trading',
+    title: 'Nyadang General Trading Website',
+    kicker: 'Corporate Website',
+    client: 'Nyadang General Trading',
+    type: 'Website',
+
+    platforms: [
+      {
+        type: 'website',
+        label: 'Visit Website',
+        access: 'public',
+        url: 'https://nyadanggtrading.com',
+      },
+    ],
+
+    summary:
+      'Designed and developed the Nyadang General Trading corporate website, providing the company with a professional online presence.',
+
+    tags: ['Web Development', 'General Trading', 'Corporate Website'],
+
+    hue: 'from-[#9333ea] to-[#db2777]',
   },
 
   {
@@ -795,6 +954,78 @@ export const work = [
   },
 ]
 
+// Products from milessoftwares.com, built into full project entries below.
+// status: 'early' = early access, 'soon' = coming soon (waitlist).
+const M = 'https://milessoftwares.com'
+const T = 'https://auth.milessoftwares.com/trial'
+const milesProducts = [
+  // Industry ERPs
+  { slug: 'pharmacy-erp', title: 'Pharmacy ERP', group: 'Industry ERP', status: 'early', runs: ['web', 'desktop', 'mobile'], path: '/erp/pharmacy', trial: `${T}?product=pharmacy`, hue: 'from-[#0f766e] to-[#2563eb]', tags: ['Pharmacy', 'Batch & Expiry', 'Point of Sale', 'Controlled Drugs'], summary: 'Pharmacy system covering batch and expiry tracking, a fast counter, prescriptions and a controlled-drugs register, with an optional Finance & Accounting add-on that posts sales, stock and cash to the books.' },
+  { slug: 'retail-erp', title: 'Retail ERP', group: 'Industry ERP', status: 'early', runs: ['web', 'desktop'], path: '/erp/retail', trial: `${T}?product=retail_trading`, hue: 'from-[#2563eb] to-[#7c3aed]', tags: ['Retail', 'Barcode POS', 'Wholesale', 'Credit Accounts'], summary: 'Retail system with a barcode till for walk-in customers, credit accounts and wholesale documents for trade customers, and stock kept in step with the till.' },
+  { slug: 'restaurant-erp', title: 'Restaurant ERP', group: 'Industry ERP', status: 'early', runs: ['web'], path: '/erp/restaurant', trial: `${T}?product=restaurant`, hue: 'from-[#ea580c] to-[#be123c]', tags: ['Restaurant', 'Table Ordering', 'Kitchen Display', 'Billing'], summary: 'Table ordering sent to the kitchen and fast bill closing for restaurants, cafes and bars, on the web and on waiters’ phones.' },
+  { slug: 'school-erp', title: 'School ERP', group: 'Industry ERP', status: 'early', runs: ['web'], path: '/erp/school', trial: `${T}?product=education`, hue: 'from-[#4f46e5] to-[#0ea5e9]', tags: ['Education', 'School Management', 'Student Records', 'Fees'], summary: 'School management for primary schools, institutes, colleges and universities, with optional Finance & Accounting.' },
+  { slug: 'ngo-suite', title: 'NGO Suite', group: 'Industry ERP', status: 'early', runs: ['web', 'mobile'], path: '/erp/ngo', trial: `${T}?app=mel`, hue: 'from-[#059669] to-[#0369a1]', tags: ['NGO', 'Grants', 'Procurement', 'M&E', 'Finance'], summary: 'Projects with partners and donors, grant agreements, Finance & Accounting, Procurement and Monitoring & Evaluation, sold together under one subscription.' },
+  { slug: 'logistics-erp', title: 'Logistics ERP', group: 'Industry ERP', status: 'soon', runs: ['web'], path: '/erp/logistics', waitlist: 'Logistics ERP', hue: 'from-[#475569] to-[#0f766e]', tags: ['Logistics', 'Transport', 'Trip Costs', 'Billing'], summary: 'Planned system for transport and distribution businesses, with trip costs and customer billing.' },
+  // Business applications
+  { slug: 'finance-accounting', title: 'Finance & Accounting', group: 'Business Application', status: 'early', runs: ['web'], path: '/apps/finance', trial: `${T}?app=finance`, hue: 'from-[#1d4ed8] to-[#0f766e]', tags: ['Accounting', 'Double-Entry Ledger', 'Bank Reconciliation', 'Budgets', 'Fixed Assets'], summary: 'Double-entry ledger with periods, bank reconciliation, tax, budgets and fixed assets, fed automatically by the ERPs or usable on its own.' },
+  { slug: 'petrol-station', title: 'Petrol Station', group: 'Business Application', status: 'early', runs: ['web'], path: '/apps/petrol', trial: `${T}?app=petrol`, hue: 'from-[#b45309] to-[#b91c1c]', tags: ['Fuel Sales', 'Pumps & Nozzles', 'Shifts', 'Meter Readings'], summary: 'Pumps and nozzles, attendant shifts, meter readings and fuel sales, with credit, deliveries and cash count at closing. Can post to Finance & Accounting.' },
+  { slug: 'project-management', title: 'Project Management', group: 'Business Application', status: 'early', runs: ['web'], path: '/apps/projects', trial: `${T}?app=projects`, hue: 'from-[#7c3aed] to-[#2563eb]', tags: ['Projects', 'Tasks', 'Team Assignments', 'Cost Tracking'], summary: 'Plans, tasks and team assignments for project teams, with actual costs coming from Finance & Accounting.' },
+  { slug: 'monitoring-evaluation', title: 'Monitoring & Evaluation', group: 'Business Application', status: 'early', runs: ['web'], path: '/apps/monitoring-evaluation', trial: `${T}?app=projects`, hue: 'from-[#0d9488] to-[#4f46e5]', tags: ['M&E', 'Indicators', 'Results Framework', 'Donor Reporting'], summary: 'Results frameworks, indicators with baselines and targets, evidence for each result, and donor reports built only from verified results.' },
+  { slug: 'procurement', title: 'Procurement', group: 'Business Application', status: 'early', runs: ['web'], path: '/apps/procurement', demo: 'Procurement', hue: 'from-[#9333ea] to-[#db2777]', tags: ['Procurement', 'Approvals', 'Supplier Quotes', 'Delivery Proof'], summary: 'Plans, requests, approvals and supplier quotes before buying, and proof of delivery after. Currently in build.' },
+  { slug: 'assets-management-system', title: 'Assets Management System', group: 'Business Application', status: 'early', runs: ['web'], path: '/apps/assets', trial: `${T}?app=logbook`, hue: 'from-[#0369a1] to-[#334155]', tags: ['Asset Tracking', 'Multi-Branch', 'Movement History', 'Condition'], summary: 'Tracks equipment, vehicles and furniture across branches, offices, stores and staff: holder, location, condition and movement history.' },
+  { slug: 'logbook', title: 'Logbook', group: 'Business Application', status: 'early', runs: ['web'], path: '/apps/logbook', trial: `${T}?app=logbook`, hue: 'from-[#475569] to-[#16a34a]', tags: ['Digital Logs', 'Custom Forms', 'Supervisor Review', 'Part of Assets'], summary: 'Replaces paper log books with numbered daily, generator, vehicle and maintenance logs built from custom forms, supervisor review and permanent history. Part of the Assets Management System.' },
+  { slug: 'miles-hr', title: 'HR', group: 'Business Application', status: 'soon', runs: ['web'], path: '/apps/hr', waitlist: 'HR', hue: 'from-[#e11d48] to-[#7c3aed]', tags: ['Human Resources', 'Staff Profiles', 'Contracts', 'Documents'], summary: 'Staff profiles, employment history, contracts and documents with expiry reminders. Leave and attendance are still being built.' },
+  { slug: 'miles-payroll', title: 'Payroll', group: 'Business Application', status: 'soon', runs: ['web'], path: '/apps/payroll', waitlist: 'Payroll', hue: 'from-[#16a34a] to-[#0369a1]', tags: ['Payroll', 'Payslips', 'Income Tax', 'Social Security'], summary: 'Pay, allowances, deductions, income tax and social security, with monthly payroll approved by a second person, payslips, and one journal posted to Finance & Accounting.' },
+  { slug: 'miles-inventory', title: 'Inventory', group: 'Business Application', status: 'soon', runs: ['web'], path: '/apps/inventory', waitlist: 'Inventory', hue: 'from-[#d97706] to-[#0f766e]', tags: ['Inventory', 'Stock Control', 'Stock Engine'], summary: 'Standalone stock application built on the same stock engine the ERPs use.' },
+  { slug: 'miles-crm', title: 'CRM', group: 'Business Application', status: 'soon', runs: ['web'], path: '/apps/crm', waitlist: 'CRM', hue: 'from-[#2563eb] to-[#db2777]', tags: ['CRM', 'Sales', 'Customer Accounts'], summary: 'Planned CRM for sales teams, showing each customer’s invoices and payments from Finance & Accounting.' },
+  { slug: 'meeting-hall-booking', title: 'Meeting Hall Booking', group: 'Business Application', status: 'soon', runs: ['web'], path: '/apps/booking', waitlist: 'Meeting Hall Booking', hue: 'from-[#0ea5e9] to-[#6366f1]', tags: ['Booking', 'Scheduling', 'Double-Booking Protection'], summary: 'Shows which halls are free, takes booking requests, routes them to hall managers, and refuses double bookings at the database level.' },
+]
+
+const runLabel = { web: ['web-app', 'Web'], desktop: ['desktop-app', 'Windows desktop'], mobile: ['mobile-app', 'Mobile'] }
+
+work.push(
+  ...milesProducts.map((p) => {
+    const soon = p.status === 'soon'
+    return {
+      slug: p.slug,
+      title: p.title,
+      kicker: `${soon ? 'Coming soon' : 'Early access'} · Miles Global Softwares`,
+      client: 'Miles Global Softwares',
+      type: p.group,
+      platforms: [
+        { type: 'website', label: 'Product page', access: 'public', url: `${M}${p.path}` },
+        ...(p.trial ? [{ type: 'web-app', label: 'Start a trial', access: 'public', url: p.trial }] : []),
+        ...(p.demo ? [{ type: 'web-app', label: 'Request a demo', access: 'public', url: `${M}/contact?subject=${encodeURIComponent(`Demo: ${p.demo}`)}` }] : []),
+        ...(p.waitlist ? [{ type: 'web-app', label: 'Join the waitlist', access: 'public', url: `${M}/contact?subject=${encodeURIComponent(`Waitlist: ${p.waitlist}`)}` }] : []),
+        ...p.runs.filter((r) => r !== 'web').map((r) => ({ type: runLabel[r][0], label: runLabel[r][1], access: 'private', url: null })),
+      ],
+      summary: p.summary,
+      image: null,
+      categories: ['apps'],
+      tags: ['Miles Global Softwares', p.group, ...p.tags],
+      hue: p.hue,
+    }
+  }),
+)
+
+// Categories for the /work filter. A project with a website platform is a "website";
+// one with any web/mobile/desktop app or portal is an "app" (mixed ones are both).
+// The Miles products only link to their marketing page, so they are apps only.
+work.forEach((w) => {
+  if (w.categories) return
+  const types = w.platforms.map((p) => p.type)
+  w.categories = [
+    ...(types.includes('website') ? ['websites'] : []),
+    ...(types.some((t) => t !== 'website') ? ['apps'] : []),
+  ]
+})
+
+export const workCategories = [
+  { id: 'all', label: 'All' },
+  { id: 'websites', label: 'Websites' },
+  { id: 'apps', label: 'Apps' },
+]
+
 export const capabilities = [
   {
     title: 'Offline Field Operations',
@@ -823,7 +1054,7 @@ export const experience = [
   {
     role: 'Founder & Chief Technology Officer',
     org: 'Miles Global Softwares · Miles Global Link Co. Ltd.',
-    meta: 'Juba, South Sudan · milesoftwares.com',
+    meta: 'Juba, South Sudan · milessoftwares.com',
     summary:
       'Founded Miles Global Softwares and lead its technology: software and digital solutions across pharmacy, school, accounting, inventory, procurement, retail/POS, HR & payroll, billing, projects, and budgets.',
     points: ['Software & SaaS architecture', 'Web and mobile applications', 'Multi-tenant & multi-branch systems', 'Offline-capable systems', 'Deployment, hosting & infrastructure', 'Security and access control'],

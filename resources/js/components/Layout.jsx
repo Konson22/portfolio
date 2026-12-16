@@ -8,34 +8,149 @@ const ease = [0.76, 0, 0.24, 1]
 
 export function Preloader({ onDone }) {
   const [count, setCount] = useState(0)
+
+  // Eased count-up driven by the clock (not random ticks) so it feels smooth at any frame rate.
   useEffect(() => {
-    let n = 0
-    const id = setInterval(() => {
-      n = Math.min(100, n + Math.ceil(Math.random() * 9))
-      setCount(n)
-      if (n === 100) {
-        clearInterval(id)
-        setTimeout(onDone, 350)
-      }
-    }, 45)
-    return () => clearInterval(id)
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const duration = reduce ? 400 : 1800
+    const start = performance.now()
+    let raf
+    let timer
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration)
+      setCount(Math.round((1 - Math.pow(1 - t, 3)) * 100))
+      if (t < 1) raf = requestAnimationFrame(tick)
+      else timer = setTimeout(onDone, 300)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(raf)
+      clearTimeout(timer)
+    }
   }, [onDone])
+
+  // Keep the page from scrolling underneath while the curtain is up.
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [])
+
+  const words = ['Design', 'Build', 'Ship', 'Repeat']
+  const [w, setW] = useState(0)
+  useEffect(() => {
+    const id = setInterval(() => setW((x) => (x + 1) % words.length), 450)
+    return () => clearInterval(id)
+  }, [])
+
+  const dots = Array.from({ length: 14 }, (_, i) => ({
+    left: `${(i * 37 + 8) % 96}%`,
+    size: 4 + ((i * 5) % 9),
+    delay: (i % 7) * 0.35,
+    dur: 3.5 + (i % 5) * 0.8,
+  }))
+  const glyph = 'font-display text-[clamp(4rem,min(26vw,34vh),16rem)] font-extrabold leading-none tracking-tight'
 
   return (
     <motion.div
       id="preloader"
-      className="fixed inset-0 z-[90] flex flex-col justify-between bg-accent p-6 text-ink md:p-10"
-      exit={{ y: '-100%' }}
-      transition={{ duration: 0.9, ease }}
+      role="status"
+      aria-label={`Loading ${count}%`}
+      className="fixed inset-0 z-[90] overflow-hidden bg-ink text-paper"
+      initial={{ clipPath: 'circle(150% at 50% 50%)' }}
+      animate={{ clipPath: 'circle(150% at 50% 50%)' }}
+      exit={{ clipPath: 'circle(0% at 50% 50%)' }}
+      transition={{ duration: 1, ease }}
     >
-      <span className="font-display text-sm font-bold uppercase tracking-[0.3em]">{profile.name}</span>
-      <div className="flex items-end justify-between">
-        <span className="max-w-xs text-sm font-medium">{profile.intro}</span>
-        <span className="font-display text-[22vw] font-extrabold leading-[0.8] md:text-[14vw]">{count}</span>
+      {/* rising particles */}
+      {dots.map((d, i) => (
+        <motion.span
+          key={i}
+          aria-hidden="true"
+          className={`absolute bottom-0 rounded-full bg-accent/40 ${i % 2 ? 'hidden sm:block' : ''}`}
+          style={{ left: d.left, width: d.size, height: d.size }}
+          initial={{ y: 0, opacity: 0 }}
+          animate={{ y: '-100vh', opacity: [0, 1, 0] }}
+          transition={{ duration: d.dur, delay: d.delay, repeat: Infinity, ease: 'linear' }}
+        />
+      ))}
+
+      <div className="relative flex h-full flex-col items-center justify-center">
+        {/* orbiting rings */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <motion.div
+            className="absolute h-[min(86vw,58vmin)] w-[min(86vw,58vmin)] rounded-full border border-paper/10"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 14, ease: 'linear', repeat: Infinity }}
+          >
+            <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-accent" />
+          </motion.div>
+          <motion.div
+            className="absolute h-[min(110vw,78vmin)] w-[min(110vw,78vmin)] rounded-full border border-dashed border-paper/10"
+            animate={{ rotate: -360 }}
+            transition={{ duration: 22, ease: 'linear', repeat: Infinity }}
+          >
+            <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-paper/60" />
+          </motion.div>
+        </div>
+
+        {/* outlined wordmark that fills with accent as it loads */}
+        <motion.div
+          aria-hidden="true"
+          className="relative"
+          initial={{ scale: 0.8, opacity: 0, rotateX: 40 }}
+          animate={{ scale: 1, opacity: 1, rotateX: 0 }}
+          transition={{ duration: 1, ease }}
+          style={{ perspective: 800 }}
+        >
+          <div className={glyph} style={{ WebkitTextStroke: '2px rgba(255,255,255,0.35)', color: 'transparent' }}>
+            KON<span>.</span>
+          </div>
+          <div
+            className={`${glyph} absolute inset-0 text-accent`}
+            style={{ clipPath: `inset(${100 - count}% 0 0 0)` }}
+          >
+            KON<span className="text-paper">.</span>
+          </div>
+        </motion.div>
+
+        {/* word ticker */}
+        <div aria-hidden="true" className="relative mt-4 h-6 overflow-hidden text-[11px] font-semibold uppercase tracking-[0.3em] sm:mt-6 sm:text-xs sm:tracking-[0.4em] text-paper/70">
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={w}
+              className="block"
+              initial={{ y: '100%', opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: '-100%', opacity: 0 }}
+              transition={{ duration: 0.25, ease }}
+            >
+              {words[w]}
+            </motion.span>
+          </AnimatePresence>
+        </div>
+
+        <motion.p
+          className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-6 max-w-[55%] truncate text-[10px] font-semibold uppercase tracking-[0.25em] text-paper/50 sm:text-[11px] sm:tracking-[0.3em] md:bottom-10 md:left-10"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
+          {profile.name}
+        </motion.p>
+        <span
+          aria-hidden="true"
+          className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-6 font-display text-xs font-bold tabular-nums text-accent sm:text-sm md:bottom-10 md:right-10"
+        >
+          {String(count).padStart(3, '0')}%
+        </span>
       </div>
     </motion.div>
   )
 }
+
 
 export function Header({ home = true }) {
   const [open, setOpen] = useState(false)

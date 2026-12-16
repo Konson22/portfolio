@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react'
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiCheck, FiLock } from 'react-icons/fi'
-import { work } from '../data/content'
+import { work, workCategories } from '../data/content'
 import { WorkCard, WorkVisual } from './Sections'
 import { Reveal, SectionLabel, SplitText } from './ui'
 
@@ -93,13 +94,13 @@ export function ProjectPage({ project }) {
   ]
 
   return (
-    <article id="top" className={`${container} pb-24 pt-32 md:pb-36 md:pt-40`}>
+    <article id="top" className={`${container} pb-16 pt-24 md:pb-24 md:pt-28`}>
       <a href="/work" className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-accent">
         <FiArrowLeft /> All work
       </a>
 
       <Reveal>
-        <p className="mt-10 text-xs font-semibold uppercase tracking-[0.25em] text-accent">{project.kicker}</p>
+        <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-accent">{project.kicker}</p>
         <h1 className="mt-4 max-w-5xl font-display text-[min(9vw,5.5rem)] font-extrabold leading-[0.95]">{project.title}</h1>
       </Reveal>
 
@@ -188,12 +189,28 @@ export function ProjectPage({ project }) {
 }
 
 export function WorkIndexPage() {
+  const [filter, setFilter] = useState('all')
+
+  // Restore the filter from ?category= after hydration (keeps server and client markup identical).
+  useEffect(() => {
+    const c = new URLSearchParams(window.location.search).get('category')
+    if (workCategories.some((x) => x.id === c)) setFilter(c)
+  }, [])
+
+  const choose = (id) => {
+    setFilter(id)
+    const url = new URL(window.location.href)
+    if (id === 'all') url.searchParams.delete('category')
+    else url.searchParams.set('category', id)
+    window.history.replaceState(null, '', url)
+  }
+
+  const count = (id) => (id === 'all' ? work.length : work.filter((w) => w.categories.includes(id)).length)
+  const visible = filter === 'all' ? work : work.filter((w) => w.categories.includes(filter))
+
   return (
-    <section id="top" className={`${container} pb-24 pt-32 md:pb-36 md:pt-40`}>
-      <a href="/#work" className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-accent">
-        <FiArrowLeft /> Home
-      </a>
-      <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
+    <section id="top" className={`${container} pb-16 pt-24 md:pb-24 md:pt-28`}>
+      <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <SectionLabel>All work</SectionLabel>
           <h1 className="mt-6 font-display text-[min(8.5vw,6rem)] font-extrabold uppercase leading-none">
@@ -205,10 +222,30 @@ export function WorkIndexPage() {
         </p>
       </div>
 
-      <div className="mt-16 grid gap-x-10 gap-y-16 md:grid-cols-2 xl:grid-cols-3">
-        {work.map((w, i) => (
+      <div role="tablist" aria-label="Project category" className="mt-12 flex flex-wrap gap-3">
+        {workCategories.map((c) => {
+          const active = filter === c.id
+          return (
+            <button
+              key={c.id}
+              role="tab"
+              aria-selected={active}
+              onClick={() => choose(c.id)}
+              className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition-colors ${
+                active ? 'border-accent bg-accent text-ink' : 'border-line text-paper/80 hover:border-accent hover:text-accent'
+              }`}
+            >
+              {c.label}
+              <span className={`text-xs tabular-nums ${active ? 'text-ink/70' : 'text-muted'}`}>{count(c.id)}</span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2 xl:grid-cols-3">
+        {visible.map((w, i) => (
           <Reveal key={w.slug} delay={(i % 3) * 0.1}>
-            <WorkCard project={w} index={i} />
+            <WorkCard project={w} index={work.indexOf(w)} />
           </Reveal>
         ))}
       </div>

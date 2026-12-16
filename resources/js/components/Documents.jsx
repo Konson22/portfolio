@@ -9,10 +9,12 @@ const cvFile = '/documents/kon-akech-cv.pdf'
 function Toolbar({ back, print = true, children }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
-      <a href={back.href} className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-accent">
-        <FiArrowLeft /> {back.label}
-      </a>
-      <div className="flex flex-wrap gap-3">
+      {back && (
+        <a href={back.href} className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-accent">
+          <FiArrowLeft /> {back.label}
+        </a>
+      )}
+      <div className="flex flex-wrap gap-3 sm:ml-auto">
         {children}
         {print && (
           <button
@@ -54,8 +56,8 @@ function Letterhead() {
 
 export function CvPage() {
   return (
-    <section id="top" className={`${container} pb-24 pt-32 md:pt-40`}>
-      <Toolbar back={{ href: '/', label: 'Home' }} print={false}>
+    <section id="top" className={`${container} pb-16 pt-24 md:pt-28`}>
+      <Toolbar print={false}>
         <a
           href={cvFile}
           target="_blank"
@@ -73,12 +75,12 @@ export function CvPage() {
         </a>
       </Toolbar>
 
-      <div className="mt-10">
+      <div className="mt-5">
         <SectionLabel>Curriculum Vitae</SectionLabel>
       </div>
 
       {/* Mobile browsers often can't show a PDF inline; they get the fallback link instead. */}
-      <object data={cvFile} type="application/pdf" aria-label={`${profile.name} — Curriculum Vitae`} className="mt-8 h-[85vh] w-full rounded-[1.2rem] border border-line bg-panel">
+      <object data={cvFile} type="application/pdf" aria-label={`${profile.name} — Curriculum Vitae`} className="mt-4 h-[85vh] w-full rounded-[1.2rem] border border-line bg-panel">
         <div className="grid h-full place-items-center p-10 text-center">
           <div>
             <FiFileText className="mx-auto text-4xl text-accent" />
@@ -96,7 +98,7 @@ export function CvPage() {
 export function ApplicationPage() {
   const a = application
   return (
-    <section id="top" className={`${container} pb-24 pt-32 md:pt-40 print:p-0`}>
+    <section id="top" className={`${container} pb-16 pt-24 md:pt-28 print:p-0`}>
       <Toolbar back={{ href: '/', label: 'Home' }}>
         <a
           href="/cv"
